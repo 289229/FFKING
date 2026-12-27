@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "编译 图形界面版 (Win32 GUI)",
+      "type": "shell",
+      "command": ".\\build_gui.bat --no-pause",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:ENVQUIZ_MINGW_BIN};${env:PATH}"
+        }
+      }
+    },
+    {
+      "label": "编译 控制台版",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "-std=c99", "-Wall", "-O2",
+        "main.c", "data.c", "auth.c", "question.c",
+        "exam.c", "score.c", "wrong.c", "admin.c",
+        "-o", "env_quiz_console.exe"
+      ],
+      "group": "build",
+      "problemMatcher": ["$gcc"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:ENVQUIZ_MINGW_BIN};${env:PATH}"
+        }
+      }
+    },
+    {
+      "label": "运行 图形界面版",
+      "type": "shell",
+      "command": ".\\env_quiz_gui.exe",
+      "dependsOn": "编译 图形界面版 (Win32 GUI)",
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": [],
+      "options": { "cwd": "${workspaceFolder}" }
+    },
+    {
+      "label": "运行 控制台版",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", "run_console.bat"],
+      "dependsOn": "编译 控制台版",
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": [],
+      "options": { "cwd": "${workspaceFolder}" }
+    },
+    {
+      "label": "清理 编译产物",
+      "type": "shell",
+      "command": "del /q env_quiz_gui.exe env_quiz_console.exe 2>nul",
+      "problemMatcher": [],
+      "options": { "cwd": "${workspaceFolder}" }
+    }
+  ]
+}

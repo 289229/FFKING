@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试 图形界面版 (Win32 GUI)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "C:/envquiz/env_quiz_gui.exe",
+      "cwd": "C:/envquiz",
+      "MIMode": "gdb",
+      "miDebuggerPath": "${env:ENVQUIZ_MINGW_BIN}/gdb.exe",
+      "externalConsole": false,
+      "setupCommands": [
+        { "text": "-enable-pretty-printing", "ignoreFailures": true },
+        { "text": "-gdb-set disassembly-flavor intel", "ignoreFailures": true }
+      ],
+      "preLaunchTask": "编译 图形界面版 (Win32 GUI)"
+    },
+    {
+      "name": "调试 控制台版",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "C:/envquiz/env_quiz_console.exe",
+      "cwd": "C:/envquiz",
+      "MIMode": "gdb",
+      "miDebuggerPath": "${env:ENVQUIZ_MINGW_BIN}/gdb.exe",
+      "externalConsole": true,
+      "setupCommands": [
+        { "text": "-enable-pretty-printing", "ignoreFailures": true },
+        { "text": "-gdb-set disassembly-flavor intel", "ignoreFailures": true }
+      ],
+      "preLaunchTask": "编译 控制台版"
+    }
+  ]
+}

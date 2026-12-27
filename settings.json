@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(build_gui.bat*)",
+      "Bash(run.bat*)",
+      "Bash(run_console.bat*)",
+      "Bash(make*)"
+    ]
+  },
+  "memory": {
+    "parentDiscovery": false
+  }
+}
